@@ -1,0 +1,1103 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Kiran Kumar — Content Creator & Digital Strategist</title>
+  <meta name="description" content="Kiran Kumar — Digital Marketing Specialist, Social Media Manager, Content Producer & Creative Director. 342% engagement growth. 231K+ organic reach. Zero ad spend." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=Tenor+Sans&family=DM+Mono:wght@300;400&display=swap" rel="stylesheet" />
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --ink: #0a0a08;
+      --cream: #f2ece0;
+      --gold: #b8975a;
+      --gold-light: #d4b078;
+      --warm-grey: #7a7469;
+      --dark-section: #111108;
+      --mid: #1c1b17;
+      --border: rgba(184,151,90,0.2);
+      --font-display: 'Cormorant Garamond', Georgia, serif;
+      --font-body: 'Tenor Sans', sans-serif;
+      --font-mono: 'DM Mono', monospace;
+    }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      background-color: var(--ink);
+      color: var(--cream);
+      font-family: var(--font-body);
+      font-size: 15px;
+      line-height: 1.75;
+      overflow-x: hidden;
+      cursor: none;
+    }
+
+    /* CURSOR */
+    .cursor { width: 7px; height: 7px; background: var(--gold); border-radius: 50%; position: fixed; top: 0; left: 0; pointer-events: none; z-index: 9999; transform: translate(-50%,-50%); transition: width 0.2s, height 0.2s, background 0.2s; }
+    .cursor-ring { width: 28px; height: 28px; border: 1px solid rgba(184,151,90,0.45); border-radius: 50%; position: fixed; top: 0; left: 0; pointer-events: none; z-index: 9998; transform: translate(-50%,-50%); transition: transform 0.08s linear, width 0.3s, height 0.3s, opacity 0.3s; }
+    body:hover .cursor { opacity: 1; }
+    a:hover ~ .cursor, button:hover ~ .cursor { width: 14px; height: 14px; }
+
+    /* NAV */
+    nav {
+      position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+      padding: 24px 52px;
+      display: flex; align-items: center; justify-content: space-between;
+      background: linear-gradient(to bottom, rgba(10,10,8,0.95) 0%, rgba(10,10,8,0) 100%);
+      transition: background 0.4s;
+    }
+    nav.scrolled { background: rgba(10,10,8,0.97); border-bottom: 1px solid var(--border); }
+    .nav-logo {
+      font-family: var(--font-display); font-size: 1.35rem; font-weight: 300;
+      letter-spacing: 0.08em; color: var(--cream); text-decoration: none;
+    }
+    .nav-logo span { color: var(--gold); }
+    .nav-links { display: flex; gap: 36px; list-style: none; }
+    .nav-links a {
+      font-family: var(--font-mono); font-size: 0.7rem; letter-spacing: 0.15em;
+      text-transform: uppercase; color: var(--warm-grey); text-decoration: none;
+      transition: color 0.3s; padding-bottom: 2px; border-bottom: 1px solid transparent;
+    }
+    .nav-links a:hover { color: var(--gold); border-bottom-color: var(--gold); }
+    .nav-cta {
+      font-family: var(--font-mono); font-size: 0.68rem; letter-spacing: 0.12em;
+      text-transform: uppercase; color: var(--gold); text-decoration: none;
+      border: 1px solid var(--gold); padding: 9px 20px;
+      transition: background 0.3s, color 0.3s;
+    }
+    .nav-cta:hover { background: var(--gold); color: var(--ink); }
+    .hamburger { display: none; flex-direction: column; gap: 5px; cursor: pointer; }
+    .hamburger span { width: 22px; height: 1px; background: var(--cream); display: block; transition: all 0.3s; }
+
+    /* HERO */
+    #hero {
+      min-height: 100vh; display: grid; grid-template-columns: 1fr 1fr;
+      align-items: stretch; position: relative; overflow: hidden;
+    }
+    .hero-left {
+      padding: 160px 52px 80px;
+      display: flex; flex-direction: column; justify-content: center;
+      position: relative; z-index: 2;
+    }
+    .hero-eyebrow {
+      font-family: var(--font-mono); font-size: 0.65rem; letter-spacing: 0.25em;
+      text-transform: uppercase; color: var(--gold); margin-bottom: 28px;
+      display: flex; align-items: center; gap: 12px;
+    }
+    .hero-eyebrow::before { content: ''; width: 32px; height: 1px; background: var(--gold); }
+    h1 {
+      font-family: var(--font-display); font-size: clamp(3.2rem, 5.5vw, 6.5rem);
+      font-weight: 300; line-height: 1.05; letter-spacing: -0.01em; margin-bottom: 32px;
+    }
+    h1 em { font-style: italic; color: var(--gold-light); }
+    .hero-desc {
+      font-family: var(--font-body); font-size: 0.92rem; color: var(--warm-grey);
+      max-width: 420px; line-height: 1.8; margin-bottom: 52px;
+    }
+    .hero-actions { display: flex; gap: 18px; align-items: center; flex-wrap: wrap; }
+    .btn-primary {
+      font-family: var(--font-mono); font-size: 0.68rem; letter-spacing: 0.15em;
+      text-transform: uppercase; background: var(--gold); color: var(--ink);
+      padding: 14px 32px; text-decoration: none; transition: background 0.3s, transform 0.2s;
+      display: inline-block;
+    }
+    .btn-primary:hover { background: var(--gold-light); transform: translateY(-1px); }
+    .btn-ghost {
+      font-family: var(--font-mono); font-size: 0.68rem; letter-spacing: 0.15em;
+      text-transform: uppercase; color: var(--warm-grey); text-decoration: none;
+      display: flex; align-items: center; gap: 10px; transition: color 0.3s;
+    }
+    .btn-ghost:hover { color: var(--cream); }
+    .btn-ghost::after { content: '→'; transition: transform 0.3s; }
+    .btn-ghost:hover::after { transform: translateX(4px); }
+    .hero-stats {
+      margin-top: 72px; display: flex; gap: 44px; padding-top: 40px;
+      border-top: 1px solid var(--border);
+    }
+    .stat-num {
+      font-family: var(--font-display); font-size: 2.2rem; font-weight: 300;
+      color: var(--gold); line-height: 1; margin-bottom: 4px;
+    }
+    .stat-label { font-family: var(--font-mono); font-size: 0.6rem; letter-spacing: 0.15em; text-transform: uppercase; color: var(--warm-grey); }
+
+    .hero-right {
+      position: relative; overflow: hidden;
+      background: var(--mid);
+    }
+    .hero-image-container {
+      position: absolute; inset: 0;
+      background: linear-gradient(135deg, #1a1814 0%, #0d0c0a 100%);
+      display: flex; align-items: center; justify-content: center;
+    }
+    .hero-image-container::after {
+      content: '';
+      position: absolute; inset: 0;
+      background: linear-gradient(to right, var(--ink) 0%, transparent 30%);
+      z-index: 1;
+    }
+    .hero-name-vertical {
+      position: absolute; right: 32px; top: 50%; transform: translateY(-50%) rotate(90deg);
+      font-family: var(--font-mono); font-size: 0.6rem; letter-spacing: 0.3em;
+      text-transform: uppercase; color: rgba(184,151,90,0.3); z-index: 2; white-space: nowrap;
+    }
+    .hero-portrait {
+      width: 100%; height: 100%; object-fit: cover; object-position: center top;
+      filter: grayscale(20%) contrast(1.05);
+      opacity: 0.85;
+    }
+    .hero-portrait-placeholder {
+      width: 100%; height: 100%; display: flex; align-items: center; justify-content: center;
+      position: relative; z-index: 2;
+    }
+    .portrait-monogram {
+      font-family: var(--font-display); font-size: 14rem; font-weight: 300;
+      color: rgba(184,151,90,0.08); line-height: 1; user-select: none;
+      position: absolute;
+    }
+    .portrait-frame {
+      width: 260px; height: 340px; border: 1px solid var(--border);
+      position: relative; z-index: 2;
+      display: flex; align-items: flex-end; padding: 20px;
+    }
+    .portrait-caption {
+      font-family: var(--font-mono); font-size: 0.6rem; letter-spacing: 0.15em;
+      text-transform: uppercase; color: var(--gold); opacity: 0.6;
+    }
+    .scroll-hint {
+      position: absolute; bottom: 40px; left: 52px; z-index: 2;
+      display: flex; align-items: center; gap: 12px;
+      font-family: var(--font-mono); font-size: 0.6rem; letter-spacing: 0.15em;
+      text-transform: uppercase; color: var(--warm-grey);
+      animation: fadeFloat 3s ease-in-out infinite;
+    }
+    .scroll-hint::before { content: ''; width: 1px; height: 40px; background: var(--border); }
+    @keyframes fadeFloat { 0%,100%{opacity:0.4; transform:translateY(0)} 50%{opacity:0.9; transform:translateY(-4px)} }
+
+    /* TICKER */
+    .ticker {
+      background: var(--gold); color: var(--ink); overflow: hidden;
+      padding: 12px 0; white-space: nowrap;
+    }
+    .ticker-inner {
+      display: inline-flex; animation: ticker 28s linear infinite;
+    }
+    .ticker-item {
+      font-family: var(--font-mono); font-size: 0.65rem; letter-spacing: 0.15em;
+      text-transform: uppercase; padding: 0 48px;
+    }
+    .ticker-sep { color: rgba(10,10,8,0.4); }
+    @keyframes ticker { 0%{transform:translateX(0)} 100%{transform:translateX(-50%)} }
+
+    /* SECTIONS */
+    section { padding: 120px 52px; }
+    .section-label {
+      font-family: var(--font-mono); font-size: 0.62rem; letter-spacing: 0.25em;
+      text-transform: uppercase; color: var(--gold); margin-bottom: 16px;
+      display: flex; align-items: center; gap: 12px;
+    }
+    .section-label::before { content: ''; width: 24px; height: 1px; background: var(--gold); }
+    h2 {
+      font-family: var(--font-display); font-size: clamp(2.4rem, 4vw, 4.5rem);
+      font-weight: 300; line-height: 1.1; margin-bottom: 24px;
+    }
+    h2 em { font-style: italic; color: var(--gold-light); }
+
+    /* ABOUT */
+    #about { background: var(--dark-section); }
+    .about-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 80px; align-items: start; margin-top: 64px; }
+    .about-text p { color: var(--warm-grey); font-size: 0.95rem; line-height: 1.9; margin-bottom: 24px; }
+    .about-text p strong { color: var(--cream); font-weight: 400; }
+    .about-quote {
+      font-family: var(--font-display); font-size: 1.5rem; font-style: italic;
+      color: var(--gold-light); line-height: 1.5; margin: 40px 0;
+      padding-left: 28px; border-left: 1px solid var(--gold);
+    }
+    .skills-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 2px; }
+    .skill-card {
+      background: var(--mid); padding: 24px 20px;
+      border-left: 2px solid transparent;
+      transition: border-color 0.3s, background 0.3s;
+    }
+    .skill-card:hover { border-left-color: var(--gold); background: #1e1d18; }
+    .skill-title {
+      font-family: var(--font-mono); font-size: 0.6rem; letter-spacing: 0.2em;
+      text-transform: uppercase; color: var(--gold); margin-bottom: 12px;
+    }
+    .skill-list { font-size: 0.83rem; color: var(--warm-grey); line-height: 1.8; }
+    .about-facts { margin-top: 40px; display: flex; flex-direction: column; gap: 16px; }
+    .fact-row {
+      display: flex; justify-content: space-between; align-items: baseline;
+      padding-bottom: 14px; border-bottom: 1px solid var(--border);
+      font-size: 0.85rem;
+    }
+    .fact-key { font-family: var(--font-mono); font-size: 0.6rem; letter-spacing: 0.15em; text-transform: uppercase; color: var(--warm-grey); }
+    .fact-val { color: var(--cream); text-align: right; }
+
+    /* NUMBERS */
+    .numbers-section {
+      background: var(--mid); padding: 80px 52px;
+      border-top: 1px solid var(--border); border-bottom: 1px solid var(--border);
+    }
+    .numbers-grid { display: grid; grid-template-columns: repeat(4,1fr); gap: 2px; margin-top: 52px; }
+    .number-card {
+      padding: 40px 32px; text-align: center; background: var(--ink);
+      border-bottom: 2px solid transparent; transition: border-color 0.4s;
+    }
+    .number-card:hover { border-bottom-color: var(--gold); }
+    .big-num {
+      font-family: var(--font-display); font-size: clamp(2.8rem,4vw,4.5rem); font-weight: 300;
+      color: var(--gold); line-height: 1; margin-bottom: 12px;
+    }
+    .num-label { font-family: var(--font-mono); font-size: 0.6rem; letter-spacing: 0.15em; text-transform: uppercase; color: var(--warm-grey); }
+    .num-sub { font-size: 0.78rem; color: rgba(122,116,105,0.6); margin-top: 6px; }
+
+    /* WORK */
+    #work { background: var(--ink); }
+    .work-filters {
+      display: flex; gap: 4px; margin-bottom: 56px; flex-wrap: wrap; margin-top: 40px;
+    }
+    .filter-btn {
+      font-family: var(--font-mono); font-size: 0.62rem; letter-spacing: 0.12em;
+      text-transform: uppercase; padding: 9px 20px; background: transparent;
+      border: 1px solid var(--border); color: var(--warm-grey);
+      cursor: pointer; transition: all 0.3s;
+    }
+    .filter-btn.active, .filter-btn:hover { background: var(--gold); border-color: var(--gold); color: var(--ink); }
+    .work-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 2px; }
+    .work-card {
+      position: relative; overflow: hidden; background: var(--mid);
+      aspect-ratio: 4/3; cursor: pointer;
+      transition: transform 0.4s ease;
+    }
+    .work-card:hover { transform: scale(0.985); }
+    .work-card-bg {
+      position: absolute; inset: 0;
+      display: flex; align-items: center; justify-content: center;
+      font-family: var(--font-display); font-size: 5rem; font-weight: 300;
+      color: rgba(184,151,90,0.07);
+      transition: transform 0.6s ease;
+    }
+    .work-card:hover .work-card-bg { transform: scale(1.1); }
+    .work-card-overlay {
+      position: absolute; inset: 0;
+      background: linear-gradient(to top, rgba(10,10,8,0.95) 0%, rgba(10,10,8,0.3) 60%, transparent 100%);
+      display: flex; flex-direction: column; justify-content: flex-end;
+      padding: 28px 24px;
+      transform: translateY(8px); opacity: 0.85;
+      transition: transform 0.4s, opacity 0.4s;
+    }
+    .work-card:hover .work-card-overlay { transform: translateY(0); opacity: 1; }
+    .work-tag {
+      font-family: var(--font-mono); font-size: 0.58rem; letter-spacing: 0.2em;
+      text-transform: uppercase; color: var(--gold); margin-bottom: 8px;
+    }
+    .work-title { font-family: var(--font-display); font-size: 1.3rem; font-weight: 300; margin-bottom: 6px; }
+    .work-role { font-size: 0.78rem; color: var(--warm-grey); }
+    .work-metric {
+      margin-top: 14px; padding-top: 12px; border-top: 1px solid rgba(184,151,90,0.2);
+      font-family: var(--font-mono); font-size: 0.62rem; color: var(--gold); letter-spacing: 0.1em;
+    }
+    .work-featured { grid-column: span 2; aspect-ratio: 8/4; }
+    .work-accent { background: linear-gradient(135deg, #1c1a14, #141210); }
+
+    /* CASE STUDY */
+    .case-study {
+      background: var(--dark-section); margin-top: 80px;
+      border: 1px solid var(--border); padding: 60px;
+    }
+    .case-header { display: grid; grid-template-columns: 1fr auto; gap: 40px; align-items: start; margin-bottom: 48px; }
+    .case-tag { font-family: var(--font-mono); font-size: 0.6rem; letter-spacing: 0.25em; text-transform: uppercase; color: var(--gold); margin-bottom: 12px; }
+    .case-title { font-family: var(--font-display); font-size: 2.2rem; font-weight: 300; margin-bottom: 16px; }
+    .case-desc { color: var(--warm-grey); font-size: 0.88rem; line-height: 1.8; max-width: 560px; }
+    .case-kpis { display: grid; grid-template-columns: repeat(3,1fr); gap: 2px; }
+    .kpi { background: var(--mid); padding: 28px 20px; text-align: center; }
+    .kpi-num { font-family: var(--font-display); font-size: 2.2rem; font-weight: 300; color: var(--gold); margin-bottom: 6px; }
+    .kpi-label { font-family: var(--font-mono); font-size: 0.58rem; letter-spacing: 0.15em; text-transform: uppercase; color: var(--warm-grey); }
+    .case-body { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 32px; margin-top: 48px; }
+    .case-col-title { font-family: var(--font-mono); font-size: 0.6rem; letter-spacing: 0.2em; text-transform: uppercase; color: var(--gold); margin-bottom: 16px; padding-bottom: 10px; border-bottom: 1px solid var(--border); }
+    .case-col ul { list-style: none; display: flex; flex-direction: column; gap: 10px; }
+    .case-col li { font-size: 0.83rem; color: var(--warm-grey); padding-left: 16px; position: relative; }
+    .case-col li::before { content: '—'; position: absolute; left: 0; color: var(--gold); }
+
+    /* EXPERIENCE TIMELINE */
+    #experience { background: var(--dark-section); }
+    .timeline { margin-top: 64px; position: relative; }
+    .timeline::before { content: ''; position: absolute; left: 0; top: 0; bottom: 0; width: 1px; background: var(--border); }
+    .timeline-item { padding-left: 40px; margin-bottom: 60px; position: relative; }
+    .timeline-dot { position: absolute; left: -4px; top: 6px; width: 9px; height: 9px; border-radius: 50%; background: var(--ink); border: 1px solid var(--gold); }
+    .timeline-date { font-family: var(--font-mono); font-size: 0.6rem; letter-spacing: 0.2em; text-transform: uppercase; color: var(--gold); margin-bottom: 8px; }
+    .timeline-role { font-family: var(--font-display); font-size: 1.5rem; font-weight: 300; margin-bottom: 4px; }
+    .timeline-org { font-size: 0.82rem; color: var(--gold-light); margin-bottom: 16px; }
+    .timeline-desc { font-size: 0.83rem; color: var(--warm-grey); line-height: 1.85; max-width: 680px; }
+    .timeline-desc li { margin-bottom: 8px; padding-left: 16px; position: relative; }
+    .timeline-desc li::before { content: '—'; position: absolute; left: 0; color: var(--gold); }
+    .timeline-highlight {
+      display: inline-flex; align-items: center; gap: 8px;
+      margin-top: 14px; padding: 7px 14px;
+      background: rgba(184,151,90,0.08); border: 1px solid rgba(184,151,90,0.2);
+      font-family: var(--font-mono); font-size: 0.6rem; letter-spacing: 0.12em;
+      color: var(--gold);
+    }
+
+    /* TESTIMONIAL */
+    .testimonial-section { background: var(--mid); padding: 100px 52px; text-align: center; }
+    .testimonial-quote {
+      font-family: var(--font-display); font-size: clamp(1.5rem, 2.5vw, 2.2rem);
+      font-style: italic; font-weight: 300; max-width: 780px;
+      margin: 0 auto 40px; line-height: 1.5; color: var(--cream);
+    }
+    .testimonial-source { font-family: var(--font-mono); font-size: 0.65rem; letter-spacing: 0.2em; text-transform: uppercase; color: var(--gold); }
+    .testimonial-title { font-size: 0.78rem; color: var(--warm-grey); margin-top: 6px; }
+
+    /* BLOG */
+    #blog { background: var(--ink); }
+    .blog-grid { display: grid; grid-template-columns: repeat(3,1fr); gap: 2px; margin-top: 56px; }
+    .blog-card { background: var(--mid); padding: 36px 28px; border-top: 2px solid transparent; transition: border-color 0.3s, background 0.3s; cursor: pointer; }
+    .blog-card:hover { border-top-color: var(--gold); background: #1a1916; }
+    .blog-category { font-family: var(--font-mono); font-size: 0.58rem; letter-spacing: 0.2em; text-transform: uppercase; color: var(--gold); margin-bottom: 14px; }
+    .blog-title { font-family: var(--font-display); font-size: 1.25rem; font-weight: 300; line-height: 1.35; margin-bottom: 14px; }
+    .blog-excerpt { font-size: 0.8rem; color: var(--warm-grey); line-height: 1.75; margin-bottom: 24px; }
+    .blog-meta { font-family: var(--font-mono); font-size: 0.58rem; letter-spacing: 0.12em; color: rgba(122,116,105,0.55); display: flex; justify-content: space-between; padding-top: 18px; border-top: 1px solid var(--border); }
+
+    /* CONTACT */
+    #contact { background: var(--dark-section); }
+    .contact-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 80px; align-items: start; margin-top: 64px; }
+    .contact-intro { font-size: 0.92rem; color: var(--warm-grey); line-height: 1.9; margin-bottom: 48px; max-width: 440px; }
+    .contact-links { display: flex; flex-direction: column; gap: 18px; }
+    .contact-link {
+      display: flex; align-items: center; gap: 18px; padding: 20px 24px;
+      background: var(--mid); text-decoration: none; color: var(--cream);
+      border-left: 2px solid transparent; transition: border-color 0.3s, background 0.3s;
+    }
+    .contact-link:hover { border-left-color: var(--gold); background: #1e1d18; }
+    .contact-icon { font-size: 1rem; color: var(--gold); width: 20px; text-align: center; }
+    .contact-info { display: flex; flex-direction: column; }
+    .contact-label { font-family: var(--font-mono); font-size: 0.58rem; letter-spacing: 0.15em; text-transform: uppercase; color: var(--warm-grey); margin-bottom: 2px; }
+    .contact-val { font-size: 0.88rem; color: var(--cream); }
+    .contact-form { display: flex; flex-direction: column; gap: 16px; }
+    .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+    .form-group { display: flex; flex-direction: column; gap: 8px; }
+    .form-label { font-family: var(--font-mono); font-size: 0.58rem; letter-spacing: 0.15em; text-transform: uppercase; color: var(--warm-grey); }
+    .form-input, .form-textarea {
+      background: var(--mid); border: 1px solid var(--border); color: var(--cream);
+      padding: 14px 18px; font-family: var(--font-body); font-size: 0.88rem;
+      outline: none; transition: border-color 0.3s; resize: none;
+    }
+    .form-input:focus, .form-textarea:focus { border-color: var(--gold); }
+    .form-textarea { height: 120px; }
+    .form-submit {
+      font-family: var(--font-mono); font-size: 0.68rem; letter-spacing: 0.15em;
+      text-transform: uppercase; background: var(--gold); color: var(--ink);
+      border: none; padding: 16px 36px; cursor: pointer;
+      transition: background 0.3s; align-self: flex-start; margin-top: 8px;
+    }
+    .form-submit:hover { background: var(--gold-light); }
+    .availability-badge {
+      display: inline-flex; align-items: center; gap: 10px; margin-top: 32px;
+      padding: 10px 18px; border: 1px solid rgba(100,200,100,0.25);
+      background: rgba(100,200,100,0.05);
+      font-family: var(--font-mono); font-size: 0.62rem; letter-spacing: 0.15em; color: #7ab87a;
+    }
+    .availability-badge::before { content: ''; width: 6px; height: 6px; border-radius: 50%; background: #7ab87a; animation: pulse 2s infinite; }
+    @keyframes pulse { 0%,100%{opacity:1} 50%{opacity:0.4} }
+
+    /* FOOTER */
+    footer {
+      background: var(--ink); padding: 56px 52px 40px;
+      border-top: 1px solid var(--border);
+      display: grid; grid-template-columns: 1fr auto 1fr;
+      align-items: center; gap: 40px;
+    }
+    .footer-logo { font-family: var(--font-display); font-size: 1.2rem; font-weight: 300; color: var(--cream); }
+    .footer-logo span { color: var(--gold); }
+    .footer-copy { font-family: var(--font-mono); font-size: 0.58rem; letter-spacing: 0.12em; color: rgba(122,116,105,0.5); text-align: center; }
+    .footer-socials { display: flex; gap: 20px; justify-content: flex-end; }
+    .footer-socials a {
+      font-family: var(--font-mono); font-size: 0.6rem; letter-spacing: 0.15em;
+      text-transform: uppercase; color: var(--warm-grey); text-decoration: none;
+      transition: color 0.3s;
+    }
+    .footer-socials a:hover { color: var(--gold); }
+
+    /* MOBILE NAV */
+    .mobile-menu {
+      display: none; position: fixed; inset: 0; background: rgba(10,10,8,0.98);
+      z-index: 99; flex-direction: column; align-items: center; justify-content: center;
+      gap: 36px;
+    }
+    .mobile-menu.open { display: flex; }
+    .mobile-menu a {
+      font-family: var(--font-display); font-size: 2.5rem; font-weight: 300;
+      color: var(--cream); text-decoration: none; transition: color 0.3s;
+    }
+    .mobile-menu a:hover { color: var(--gold); }
+    .close-menu { position: absolute; top: 28px; right: 32px; font-size: 1.4rem; color: var(--warm-grey); cursor: pointer; background: none; border: none; }
+
+    /* ANIMATIONS */
+    .fade-up { opacity: 0; transform: translateY(32px); transition: opacity 0.7s ease, transform 0.7s ease; }
+    .fade-up.visible { opacity: 1; transform: translateY(0); }
+    .fade-up:nth-child(2) { transition-delay: 0.12s; }
+    .fade-up:nth-child(3) { transition-delay: 0.22s; }
+    .fade-up:nth-child(4) { transition-delay: 0.32s; }
+
+    /* RESPONSIVE */
+    @media (max-width: 1024px) {
+      section { padding: 100px 36px; }
+      nav { padding: 22px 36px; }
+      .hero-left { padding: 140px 36px 80px; }
+      #hero { grid-template-columns: 1fr; min-height: auto; }
+      .hero-right { height: 45vh; }
+      .about-grid, .contact-grid { grid-template-columns: 1fr; gap: 56px; }
+      .numbers-grid { grid-template-columns: repeat(2,1fr); }
+      .work-grid { grid-template-columns: 1fr 1fr; }
+      .work-featured { grid-column: span 2; }
+      .case-body { grid-template-columns: 1fr 1fr; }
+      .case-kpis { grid-template-columns: repeat(3,1fr); }
+      footer { grid-template-columns: 1fr; text-align: center; }
+      .footer-socials { justify-content: center; }
+    }
+    @media (max-width: 768px) {
+      .nav-links, .nav-cta { display: none; }
+      .hamburger { display: flex; }
+      section { padding: 80px 24px; }
+      nav { padding: 20px 24px; }
+      .hero-left { padding: 120px 24px 60px; }
+      .hero-stats { gap: 24px; flex-wrap: wrap; }
+      .work-grid { grid-template-columns: 1fr; }
+      .work-featured { grid-column: span 1; }
+      .blog-grid { grid-template-columns: 1fr; }
+      .case-study { padding: 36px 24px; }
+      .case-body { grid-template-columns: 1fr; }
+      .case-header { grid-template-columns: 1fr; }
+      .case-kpis { grid-template-columns: 1fr; gap: 2px; }
+      .skills-grid { grid-template-columns: 1fr; }
+      .form-row { grid-template-columns: 1fr; }
+      footer { padding: 40px 24px 32px; }
+      .numbers-grid { grid-template-columns: 1fr 1fr; }
+    }
+  </style>
+</head>
+<body>
+
+<div class="cursor" id="cursor"></div>
+<div class="cursor-ring" id="cursorRing"></div>
+
+<!-- MOBILE MENU -->
+<div class="mobile-menu" id="mobileMenu">
+  <button class="close-menu" id="closeMenu">✕</button>
+  <a href="#about" onclick="closeMobile()">About</a>
+  <a href="#work" onclick="closeMobile()">Work</a>
+  <a href="#experience" onclick="closeMobile()">Experience</a>
+  <a href="#blog" onclick="closeMobile()">Blog</a>
+  <a href="#contact" onclick="closeMobile()">Contact</a>
+</div>
+
+<!-- NAV -->
+<nav id="navbar">
+  <a href="#hero" class="nav-logo">Kiran <span>Kumar</span></a>
+  <ul class="nav-links">
+    <li><a href="#about">About</a></li>
+    <li><a href="#work">Work</a></li>
+    <li><a href="#experience">Experience</a></li>
+    <li><a href="#blog">Blog</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+  <a href="mailto:kirank000263@gmail.com" class="nav-cta">Hire Me</a>
+  <div class="hamburger" id="hamburger">
+    <span></span><span></span><span></span>
+  </div>
+</nav>
+
+<!-- HERO -->
+<section id="hero">
+  <div class="hero-left">
+    <div class="hero-eyebrow">Digital Marketing & Content Production</div>
+    <h1>Stories That<br>Drive <em>Results.</em></h1>
+    <p class="hero-desc">
+      Kiran Kumar — MA in Journalism & Mass Communication.
+      3+ years of end-to-end content production, campaign strategy,
+      and cinematic storytelling. 231K+ organic reach. Zero ad spend.
+    </p>
+    <div class="hero-actions">
+      <a href="#work" class="btn-primary">View My Work</a>
+      <a href="https://drive.google.com/drive/folders/13DYBK7SrFJsII00VDh7ctp-ZXOCEQ3Di" target="_blank" class="btn-ghost">Watch Showreel</a>
+    </div>
+    <div class="hero-stats">
+      <div>
+        <div class="stat-num">342%</div>
+        <div class="stat-label">Engagement Growth</div>
+      </div>
+      <div>
+        <div class="stat-num">231K+</div>
+        <div class="stat-label">Organic Reach</div>
+      </div>
+      <div>
+        <div class="stat-num">500+</div>
+        <div class="stat-label">Content Pieces</div>
+      </div>
+    </div>
+  </div>
+  <div class="hero-right">
+    <div class="hero-image-container">
+      <div class="hero-portrait-placeholder">
+        <div class="portrait-monogram">K</div>
+        <div class="portrait-frame">
+          <div class="portrait-caption">Mangalore, India</div>
+        </div>
+      </div>
+    </div>
+    <div class="hero-name-vertical">Kiran Kumar — Content Creator</div>
+  </div>
+  <div class="scroll-hint">Scroll to explore</div>
+</section>
+
+<!-- TICKER -->
+<div class="ticker">
+  <div class="ticker-inner" id="tickerInner"></div>
+</div>
+
+<!-- NUMBERS -->
+<div class="numbers-section">
+  <div class="section-label">By the Numbers</div>
+  <div class="numbers-grid">
+    <div class="number-card fade-up">
+      <div class="big-num">100K+</div>
+      <div class="num-label">Views — Single Reel</div>
+      <div class="num-sub">55% non-follower reach</div>
+    </div>
+    <div class="number-card fade-up">
+      <div class="big-num">57.8K</div>
+      <div class="num-label">Facebook Video Views</div>
+      <div class="num-sub">72% avg. watch duration</div>
+    </div>
+    <div class="number-card fade-up">
+      <div class="big-num">40K+</div>
+      <div class="num-label">Campaign Views in 6 Days</div>
+      <div class="num-sub">Radiotherapy Awareness Week</div>
+    </div>
+    <div class="number-card fade-up">
+      <div class="big-num">₹0</div>
+      <div class="num-label">Ad Spend</div>
+      <div class="num-sub">100% organic growth</div>
+    </div>
+  </div>
+</div>
+
+<!-- ABOUT -->
+<section id="about">
+  <div class="section-label">About</div>
+  <h2>Storyteller.<br><em>Strategist.</em> Creator.</h2>
+  <div class="about-grid">
+    <div class="about-text">
+      <p>
+        I'm <strong>Kiran Kumar</strong> — a creative professional based in Mangalore with a Master's in Journalism &amp; Mass Communication from St. Aloysius College. My work sits at the intersection of cinematic storytelling and data-driven digital strategy.
+      </p>
+      <p>
+        At <strong>Mangalore Institute of Oncology</strong>, I built a content ecosystem from the ground up — growing combined engagement by 342% and reaching 231K+ people across five platforms with zero ad spend in under eight months.
+      </p>
+      <p>
+        Beyond digital, I bring a filmmaker's eye: Assistant Director on <strong>Azhi</strong>, winner of 3 awards at IFFI 2024's Waves Film Bazaar; director of the independent short <strong>Happy Ending</strong>; and cinematographer for documentaries like <em>Colours of Yakshagana</em> and <em>A Day in Harbour</em>.
+      </p>
+      <div class="about-quote">
+        "I don't just post content — I create stories that drive 100K+ views."
+      </div>
+      <div class="about-facts">
+        <div class="fact-row">
+          <span class="fact-key">Education</span>
+          <span class="fact-val">MA Journalism & Mass Comm, BSc Electronics</span>
+        </div>
+        <div class="fact-row">
+          <span class="fact-key">Languages</span>
+          <span class="fact-val">English · Malayalam · Hindi · Kannada</span>
+        </div>
+        <div class="fact-row">
+          <span class="fact-key">Certifications</span>
+          <span class="fact-val">IBM GenAI · SEO · Digital Marketing AI</span>
+        </div>
+        <div class="fact-row">
+          <span class="fact-key">Availability</span>
+          <span class="fact-val">Open · Relocate to UAE · 1 Month Notice</span>
+        </div>
+      </div>
+    </div>
+    <div>
+      <div class="skills-grid">
+        <div class="skill-card fade-up">
+          <div class="skill-title">Digital Strategy</div>
+          <div class="skill-list">Social Media Management<br>Content Calendar Planning<br>SEO & Analytics<br>Campaign Execution<br>Meta Business Suite</div>
+        </div>
+        <div class="skill-card fade-up">
+          <div class="skill-title">Production</div>
+          <div class="skill-list">Adobe Premiere Pro<br>DaVinci Resolve<br>Canva Pro · Photoshop<br>Runway ML · Pika Labs<br>Nuendo Audio</div>
+        </div>
+        <div class="skill-card fade-up">
+          <div class="skill-title">Film & Direction</div>
+          <div class="skill-list">Direction & Cinematography<br>Scriptwriting & Storyboarding<br>Art Direction<br>Colour Grading<br>Podcast Production</div>
+        </div>
+        <div class="skill-card fade-up">
+          <div class="skill-title">Soft Skills</div>
+          <div class="skill-list">Cross-team Collaboration<br>Client Communication<br>Project Management<br>Healthcare Content<br>Talent Direction</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- WORK -->
+<section id="work">
+  <div class="section-label">Selected Work</div>
+  <h2>Projects That<br><em>Performed.</em></h2>
+  <div class="work-filters">
+    <button class="filter-btn active" onclick="filterWork('all', this)">All</button>
+    <button class="filter-btn" onclick="filterWork('digital', this)">Digital Marketing</button>
+    <button class="filter-btn" onclick="filterWork('film', this)">Film</button>
+    <button class="filter-btn" onclick="filterWork('audio', this)">Audio & Broadcast</button>
+  </div>
+  <div class="work-grid" id="workGrid">
+
+    <div class="work-card work-featured work-accent" data-cat="digital">
+      <div class="work-card-bg">MIO</div>
+      <div class="work-card-overlay">
+        <div class="work-tag">Healthcare · Digital</div>
+        <div class="work-title">Mangalore Institute of Oncology</div>
+        <div class="work-role">Digital Marketing Specialist & Social Media Manager</div>
+        <div class="work-metric">342% engagement growth · 231K+ reach · ₹0 ad spend</div>
+      </div>
+    </div>
+
+    <div class="work-card work-accent" data-cat="digital">
+      <div class="work-card-bg">☢</div>
+      <div class="work-card-overlay">
+        <div class="work-tag">Campaign · Healthcare</div>
+        <div class="work-title">Radiotherapy Awareness Week</div>
+        <div class="work-role">Campaign Lead · Content Strategy</div>
+        <div class="work-metric">40K+ views · 6 days · 9,547 peak Day 6</div>
+      </div>
+    </div>
+
+    <div class="work-card work-accent" data-cat="film">
+      <div class="work-card-bg">◎</div>
+      <div class="work-card-overlay">
+        <div class="work-tag">Film · IFFI 2024</div>
+        <div class="work-title">Azhi (Malayalam Feature)</div>
+        <div class="work-role">Assistant Director & Actor · Dir. Hessa Salih</div>
+        <div class="work-metric">3 Awards at Waves Film Bazaar, 56th IFFI</div>
+      </div>
+    </div>
+
+    <div class="work-card work-accent" data-cat="film">
+      <div class="work-card-bg">🎬</div>
+      <div class="work-card-overlay">
+        <div class="work-tag">Film · Short</div>
+        <div class="work-title">Happy Ending</div>
+        <div class="work-role">Director · Writer · Editor (Solo)</div>
+        <div class="work-metric">Independent short — full pipeline solo</div>
+      </div>
+    </div>
+
+    <div class="work-card work-accent" data-cat="film">
+      <div class="work-card-bg">🎭</div>
+      <div class="work-card-overlay">
+        <div class="work-tag">Film · Kannada</div>
+        <div class="work-title">Alegalu Helida Kathe</div>
+        <div class="work-role">Assistant Director · Dir. Raghu Raghava</div>
+        <div class="work-metric">Award-winning Kannada short film</div>
+      </div>
+    </div>
+
+    <div class="work-card work-accent" data-cat="film">
+      <div class="work-card-bg">▶</div>
+      <div class="work-card-overlay">
+        <div class="work-tag">Film · Tulu/Kannada Feature</div>
+        <div class="work-title">Kathe Kailasa</div>
+        <div class="work-role">Assistant Director · 50+ crew commercial feature</div>
+        <div class="work-metric">Continuity · Casting · Location Scouting</div>
+      </div>
+    </div>
+
+    <div class="work-card work-accent" data-cat="film">
+      <div class="work-card-bg">🌊</div>
+      <div class="work-card-overlay">
+        <div class="work-tag">Documentary · Cinematography</div>
+        <div class="work-title">Colours of Yakshagana: Shumbha</div>
+        <div class="work-role">Director & Cinematographer</div>
+        <div class="work-metric">Cultural documentary — college project</div>
+      </div>
+    </div>
+
+    <div class="work-card work-accent" data-cat="audio">
+      <div class="work-card-bg">🎙</div>
+      <div class="work-card-overlay">
+        <div class="work-tag">Podcast · Production</div>
+        <div class="work-title">MIO Podcast</div>
+        <div class="work-role">Producer · Editor · Distributor</div>
+        <div class="work-metric">9 episodes · 255+ hours total watch time</div>
+      </div>
+    </div>
+
+    <div class="work-card work-accent" data-cat="audio">
+      <div class="work-card-bg">📻</div>
+      <div class="work-card-overlay">
+        <div class="work-tag">Radio · Community Broadcast</div>
+        <div class="work-title">Radio Sarang 107.8 FM</div>
+        <div class="work-role">Media Production Intern</div>
+        <div class="work-metric">Radio plays · PSAs · Folk episodes</div>
+      </div>
+    </div>
+
+    <div class="work-card work-accent" data-cat="audio">
+      <div class="work-card-bg">📺</div>
+      <div class="work-card-overlay">
+        <div class="work-tag">Broadcast · News</div>
+        <div class="work-title">Campus Eye</div>
+        <div class="work-role">Producer · Anchor · Editor</div>
+        <div class="work-metric">Weekly college news bulletin on local TV</div>
+      </div>
+    </div>
+
+  </div>
+
+  <!-- CASE STUDY -->
+  <div class="case-study fade-up">
+    <div class="case-header">
+      <div>
+        <div class="case-tag">Deep Dive · Case Study</div>
+        <div class="case-title">Radiotherapy Awareness Week Campaign</div>
+        <p class="case-desc">A 6-day multi-platform healthcare education campaign that turned complex medical information into a viral community movement — peaking at 9,547 views and 486 interactions on Day 6 alone.</p>
+      </div>
+      <div class="case-kpis">
+        <div class="kpi">
+          <div class="kpi-num">40K+</div>
+          <div class="kpi-label">Total Views</div>
+        </div>
+        <div class="kpi">
+          <div class="kpi-num">486</div>
+          <div class="kpi-label">Peak Interactions</div>
+        </div>
+        <div class="kpi">
+          <div class="kpi-num">114</div>
+          <div class="kpi-label">Shares on Day 6</div>
+        </div>
+      </div>
+    </div>
+    <div class="case-body">
+      <div class="case-col">
+        <div class="case-col-title">The Challenge</div>
+        <ul>
+          <li>Educate community on complex radiotherapy topic</li>
+          <li>Combat fear and misinformation around radiation</li>
+          <li>Sustain engagement across 6 consecutive days</li>
+          <li>Make technical healthcare content accessible</li>
+        </ul>
+      </div>
+      <div class="case-col">
+        <div class="case-col-title">The Strategy</div>
+        <ul>
+          <li>Multi-day series building narrative trust each day</li>
+          <li>Doctor interviews + infographics + live Q&A</li>
+          <li>Collaborated with MIO oncology team for credibility</li>
+          <li>#OneVoiceForRadiotherapy hashtag movement</li>
+          <li>Simultaneous push on Instagram, Facebook, LinkedIn</li>
+        </ul>
+      </div>
+      <div class="case-col">
+        <div class="case-col-title">The Results</div>
+        <ul>
+          <li>5–10K consistent views per day across 6 days</li>
+          <li>14-second average watch time — strong retention</li>
+          <li>Balanced 57% male / 43% female audience</li>
+          <li>Template adopted for all future MIO campaigns</li>
+          <li>Real community impact: personal stories in comments</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- EXPERIENCE -->
+<section id="experience">
+  <div class="section-label">Experience</div>
+  <h2>The Work Behind<br><em>The Numbers.</em></h2>
+  <div class="timeline">
+
+    <div class="timeline-item fade-up">
+      <div class="timeline-dot"></div>
+      <div class="timeline-date">May 2025 – Present</div>
+      <div class="timeline-role">Digital Marketing Specialist & Social Media Manager</div>
+      <div class="timeline-org">Mangalore Institute of Oncology (MIO) · Mangaluru, India</div>
+      <ul class="timeline-desc">
+        <li>Grew combined engagement 342% and total organic reach to 231K+ across 5 platforms in 8 months — zero ad spend</li>
+        <li>Produced 500+ content pieces: videos, reels, carousels, infographics, podcasts — full in-house pipeline</li>
+        <li>Single Instagram Reel achieved 100K+ views with 55% non-follower reach</li>
+        <li>Facebook educational video: 57,818 views, 72% avg. watch duration vs. platform average of 20–30%</li>
+        <li>Produced and distributed 9 MIO Podcast episodes end-to-end</li>
+        <li>Grew Facebook to 18,321 followers with platform-specific strategies</li>
+      </ul>
+      <div class="timeline-highlight">🏥 Healthcare content specialist · Multi-platform strategy</div>
+    </div>
+
+    <div class="timeline-item fade-up">
+      <div class="timeline-dot"></div>
+      <div class="timeline-date">Sep 2024 – Feb 2025</div>
+      <div class="timeline-role">Assistant Director</div>
+      <div class="timeline-org">Hangover Productions — Kathe Kailasa (Tulu/Kannada Feature Film) · Mangaluru</div>
+      <ul class="timeline-desc">
+        <li>Managed continuity, casting, costume, location scouting and artist coordination for 50+ crew commercial feature</li>
+      </ul>
+    </div>
+
+    <div class="timeline-item fade-up">
+      <div class="timeline-dot"></div>
+      <div class="timeline-date">May 2023 – Jun 2024</div>
+      <div class="timeline-role">Assistant Director & Actor</div>
+      <div class="timeline-org">Art Farmers Cinema Studios — Azhi (Malayalam Feature Film) · Kerala</div>
+      <ul class="timeline-desc">
+        <li>AD & actor on Azhi (Dir. Hessa Salih), shot on iPhone 14 Pro — winner of 3 awards at Waves Film Bazaar, 56th IFFI 2024</li>
+        <li>Managed pre-production scheduling, department coordination, on-set logistics across coastal Kerala</li>
+      </ul>
+      <div class="timeline-highlight">🏆 3 Awards · IFFI 2024 Waves Film Bazaar</div>
+    </div>
+
+    <div class="timeline-item fade-up">
+      <div class="timeline-dot"></div>
+      <div class="timeline-date">Jan 2024 – May 2024</div>
+      <div class="timeline-role">Assistant Professor — Communication & Media Studies</div>
+      <div class="timeline-org">St. Aloysius College · Mangalore, India</div>
+      <ul class="timeline-desc">
+        <li>Taught Communication and Media Studies; developed curriculum and student engagement content for undergraduate students</li>
+      </ul>
+    </div>
+
+    <div class="timeline-item fade-up">
+      <div class="timeline-dot"></div>
+      <div class="timeline-date">2023</div>
+      <div class="timeline-role">Director, Screenwriter & Editor</div>
+      <div class="timeline-org">Independent — Happy Ending (Short Film)</div>
+      <ul class="timeline-desc">
+        <li>Wrote, directed, shot, and edited original short film solo — full pipeline from screenplay to final cut</li>
+        <li>Developed advanced skills in narrative pacing, visual composition, and post-production under zero-budget constraints</li>
+      </ul>
+    </div>
+
+    <div class="timeline-item fade-up">
+      <div class="timeline-dot"></div>
+      <div class="timeline-date">May 2022 – Jul 2022</div>
+      <div class="timeline-role">Media Production Intern</div>
+      <div class="timeline-org">Radio Sarang 107.8 FM · St. Aloysius College, Mangalore</div>
+      <ul class="timeline-desc">
+        <li>Produced radio dramas, PSAs, and folk episodes — full pre-production through post-production pipeline</li>
+        <li>Nuendo and Cubase audio mixing and mastering; hands-on community radio broadcast experience</li>
+      </ul>
+    </div>
+
+  </div>
+</section>
+
+<!-- TESTIMONIAL -->
+<div class="testimonial-section">
+  <div class="testimonial-quote">
+    "In just six months, our social media engagement increased by 340%. The video content strategy delivered measurable ROI and brought our brand story to life in ways we never imagined possible."
+  </div>
+  <div class="testimonial-source">Durgadas Adappa</div>
+  <div class="testimonial-title">PRO, Mangalore Institute of Oncology</div>
+</div>
+
+<!-- BLOG -->
+<section id="blog">
+  <div class="section-label">Insights</div>
+  <h2>Thoughts on<br><em>Strategy & Craft.</em></h2>
+  <div class="blog-grid">
+    <div class="blog-card fade-up">
+      <div class="blog-category">Content Strategy</div>
+      <div class="blog-title">Why Healthcare Content Needs a Storyteller, Not Just a Marketer</div>
+      <div class="blog-excerpt">Complex medical topics don't need dumbing down — they need humanising. Here's how I turned radiotherapy education into a 40K-view campaign without a single rupee in ad spend.</div>
+      <div class="blog-meta"><span>May 2025</span><span>6 min read</span></div>
+    </div>
+    <div class="blog-card fade-up">
+      <div class="blog-category">Social Media</div>
+      <div class="blog-title">One Brand, Four Platforms, Four Completely Different Strategies</div>
+      <div class="blog-excerpt">Instagram wants Reels. Facebook wants long-form video. LinkedIn wants thought leadership. YouTube wants consistency. How I managed all four for MIO without burning out or repeating myself.</div>
+      <div class="blog-meta"><span>Apr 2025</span><span>8 min read</span></div>
+    </div>
+    <div class="blog-card fade-up">
+      <div class="blog-category">Film & Digital</div>
+      <div class="blog-title">What Filmmaking Taught Me About Making Content That Converts</div>
+      <div class="blog-excerpt">After working on award-winning films at IFFI, I bring the same principles of tension, pacing, and visual storytelling to every reel, carousel, and campaign I produce.</div>
+      <div class="blog-meta"><span>Mar 2025</span><span>5 min read</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section id="contact">
+  <div class="section-label">Contact</div>
+  <h2>Let's Create<br><em>Something Great.</em></h2>
+  <div class="contact-grid">
+    <div>
+      <p class="contact-intro">
+        I'm open to full-time roles, freelance projects, and consulting — especially in the UAE and MENA region. Ready to start immediately. Let's talk strategy, storytelling, or your next campaign.
+      </p>
+      <div class="contact-links">
+        <a href="mailto:kirank000263@gmail.com" class="contact-link">
+          <span class="contact-icon">✉</span>
+          <div class="contact-info">
+            <span class="contact-label">Email</span>
+            <span class="contact-val">kirank000263@gmail.com</span>
+          </div>
+        </a>
+        <a href="tel:+918921893869" class="contact-link">
+          <span class="contact-icon">☏</span>
+          <div class="contact-info">
+            <span class="contact-label">Phone / WhatsApp</span>
+            <span class="contact-val">+91 892 189 3869</span>
+          </div>
+        </a>
+        <a href="https://www.linkedin.com/in/kiran-kumar-31185b1b4" target="_blank" class="contact-link">
+          <span class="contact-icon">in</span>
+          <div class="contact-info">
+            <span class="contact-label">LinkedIn</span>
+            <span class="contact-val">kiran-kumar-31185b1b4</span>
+          </div>
+        </a>
+        <a href="https://drive.google.com/drive/folders/13DYBK7SrFJsII00VDh7ctp-ZXOCEQ3Di" target="_blank" class="contact-link">
+          <span class="contact-icon">▶</span>
+          <div class="contact-info">
+            <span class="contact-label">Portfolio Drive</span>
+            <span class="contact-val">View All Works</span>
+          </div>
+        </a>
+      </div>
+      <div class="availability-badge">Available for opportunities · Willing to relocate to UAE</div>
+    </div>
+    <div>
+      <form class="contact-form" onsubmit="handleSubmit(event)">
+        <div class="form-row">
+          <div class="form-group">
+            <label class="form-label">First Name</label>
+            <input class="form-input" type="text" placeholder="Your name" />
+          </div>
+          <div class="form-group">
+            <label class="form-label">Company</label>
+            <input class="form-input" type="text" placeholder="Your company" />
+          </div>
+        </div>
+        <div class="form-group">
+          <label class="form-label">Email</label>
+          <input class="form-input" type="email" placeholder="you@company.com" />
+        </div>
+        <div class="form-group">
+          <label class="form-label">Message</label>
+          <textarea class="form-textarea" placeholder="Tell me about your project, timeline, and what you're looking for..."></textarea>
+        </div>
+        <button type="submit" class="form-submit">Send Message →</button>
+      </form>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-logo">Kiran <span>Kumar</span></div>
+  <div class="footer-copy">© 2025 Kiran Kumar · Built with intention</div>
+  <div class="footer-socials">
+    <a href="https://www.linkedin.com/in/kiran-kumar-31185b1b4" target="_blank">LinkedIn</a>
+    <a href="mailto:kirank000263@gmail.com">Email</a>
+    <a href="https://drive.google.com/drive/folders/13DYBK7SrFJsII00VDh7ctp-ZXOCEQ3Di" target="_blank">Works</a>
+  </div>
+</footer>
+
+<script>
+  // CURSOR
+  const cursor = document.getElementById('cursor');
+  const ring = document.getElementById('cursorRing');
+  let mx = 0, my = 0, rx = 0, ry = 0;
+  document.addEventListener('mousemove', e => { mx = e.clientX; my = e.clientY; cursor.style.transform = `translate(${mx}px,${my}px) translate(-50%,-50%)`; });
+  function animRing() { rx += (mx - rx) * 0.12; ry += (my - ry) * 0.12; ring.style.transform = `translate(${rx}px,${ry}px) translate(-50%,-50%)`; requestAnimationFrame(animRing); }
+  animRing();
+  document.querySelectorAll('a,button,.work-card,.blog-card').forEach(el => {
+    el.addEventListener('mouseenter', () => { cursor.style.width = '14px'; cursor.style.height = '14px'; ring.style.width = '44px'; ring.style.height = '44px'; });
+    el.addEventListener('mouseleave', () => { cursor.style.width = '7px'; cursor.style.height = '7px'; ring.style.width = '28px'; ring.style.height = '28px'; });
+  });
+
+  // NAV SCROLL
+  const navbar = document.getElementById('navbar');
+  window.addEventListener('scroll', () => { navbar.classList.toggle('scrolled', window.scrollY > 60); });
+
+  // MOBILE MENU
+  document.getElementById('hamburger').addEventListener('click', () => document.getElementById('mobileMenu').classList.add('open'));
+  document.getElementById('closeMenu').addEventListener('click', () => document.getElementById('mobileMenu').classList.remove('open'));
+  function closeMobile() { document.getElementById('mobileMenu').classList.remove('open'); }
+
+  // TICKER
+  const items = ['Digital Marketing','Social Media Strategy','Content Production','Campaign Strategy','Video Direction','Podcast Production','Brand Storytelling','Healthcare Content','Organic Growth','Film Production'];
+  const ticker = document.getElementById('tickerInner');
+  const html = items.map(i => `<span class="ticker-item">${i} <span class="ticker-sep">✦</span></span>`).join('');
+  ticker.innerHTML = html + html;
+
+  // SCROLL ANIMATIONS
+  const observer = new IntersectionObserver(entries => {
+    entries.forEach(e => { if(e.isIntersecting) e.target.classList.add('visible'); });
+  }, { threshold: 0.12 });
+  document.querySelectorAll('.fade-up').forEach(el => observer.observe(el));
+
+  // WORK FILTER
+  function filterWork(cat, btn) {
+    document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
+    btn.classList.add('active');
+    document.querySelectorAll('.work-card').forEach(card => {
+      const match = cat === 'all' || card.dataset.cat === cat;
+      card.style.display = match ? 'block' : 'none';
+      // re-handle featured span
+      if(card.classList.contains('work-featured')) card.style.display = match ? 'block' : 'none';
+    });
+  }
+
+  // FORM
+  function handleSubmit(e) {
+    e.preventDefault();
+    const btn = e.target.querySelector('.form-submit');
+    btn.textContent = 'Message Sent ✓';
+    btn.style.background = '#4a7a4a';
+    setTimeout(() => { btn.textContent = 'Send Message →'; btn.style.background = ''; }, 3000);
+  }
+
+  // SMOOTH HERO PARALLAX
+  window.addEventListener('scroll', () => {
+    const hero = document.querySelector('.hero-left');
+    if(hero) hero.style.transform = `translateY(${window.scrollY * 0.08}px)`;
+  });
+
+  // COUNTER ANIMATION
+  function animateCounters() {
+    document.querySelectorAll('.big-num, .stat-num').forEach(el => {
+      const text = el.textContent;
+      const match = text.match(/[\d,]+/);
+      if(!match) return;
+      const target = parseInt(match[0].replace(',',''));
+      if(isNaN(target) || target > 99999) return;
+      let start = 0;
+      const duration = 1200;
+      const step = timestamp => {
+        if(!start) start = timestamp;
+        const progress = Math.min((timestamp - start) / duration, 1);
+        const val = Math.floor(progress * target);
+        el.textContent = text.replace(match[0], val.toLocaleString());
+        if(progress < 1) requestAnimationFrame(step);
+        else el.textContent = text;
+      };
+      requestAnimationFrame(step);
+    });
+  }
+  const counterObs = new IntersectionObserver(entries => {
+    entries.forEach(e => { if(e.isIntersecting) { animateCounters(); counterObs.disconnect(); } });
+  }, { threshold: 0.3 });
+  const numSection = document.querySelector('.numbers-section');
+  if(numSection) counterObs.observe(numSection);
+</script>
+</body>
+</html>
